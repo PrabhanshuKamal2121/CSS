@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology - AgroEasy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="technology.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="technology.html" class="active">Technology</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="user-profile" class="user-profile hidden">
+                    <img src="images/user-avatar.svg" alt="User Profile">
+                    <span class="username">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </button>
+            </div>
+            <div class="mobile-menu-btn">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Technology Hero Section -->
+    <section class="tech-hero">
+        <div class="container">
+            <div class="tech-hero-content">
+                <h1>AI-Powered Agricultural Solutions</h1>
+                <p>Revolutionizing farming with cutting-edge technology for sustainable and efficient agriculture</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Tabs -->
+    <section class="tech-tabs">
+        <div class="container">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="crop-selection">AI Crop Selection</button>
+                    <button class="tab-btn" data-tab="crop-monitoring">AI Crop Monitoring</button>
+                    <button class="tab-btn" data-tab="climate-prediction">AI Climate Prediction</button>
+                    <button class="tab-btn" data-tab="market-prediction">AI Market Prediction</button>
+                </div>
+                
+                <div class="tab-content active" id="crop-selection">
+                    <div class="tab-header">
+                        <h2>AI Crop Selection</h2>
+                        <p>Get personalized crop recommendations based on your location and soil conditions</p>
+                    </div>
+                    <div class="tab-body">
+                        <div class="location-section">
+                            <h3>Use Your Location</h3>
+                            <p>Allow us to access your location for precise crop recommendations</p>
+                            <button class="btn btn-primary" id="location-btn">
+                                <i class="fas fa-location-arrow"></i> Turn On Location
+                            </button>
+                        </div>
+                        <div class="divider">OR</div>
+                        <div class="custom-inputs">
+                            <h3>Enter Custom Parameters</h3>
+                            <div class="input-grid">
+                                <div class="input-group">
+                                    <label for="temperature">Temperature (°C)</label>
+                                    <input type="range" id="temperature" min="0" max="50" value="25">
+                                    <span class="range-value">25°C</span>
+                                </div>
+                                <div class="input-group">
+                                    <label for="humidity">Humidity (%)</label>
+                                    <input type="range" id="humidity" min="0" max="100" value="60">
+                                    <span class="range-value">60%</span>
+                                </div>
+                                <div class="input-group">
+                                    <label for="rainfall">Annual Rainfall (mm)</label>
+                                    <input type="range" id="rainfall" min="0" max="3000" value="1000">
+                                    <span class="range-value">1000mm</span>
+                                </div>
+                                <div class="input-group">
+                                    <label for="ph">Soil pH</label>
+                                    <input type="range" id="ph" min="0" max="14" step="0.1" value="7">
+                                    <span class="range-value">7.0</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" id="analyze-btn">Analyze & Recommend Crops</button>
+                        </div>
+                        <div class="results-section hidden" id="crop-results">
+                            <h3>Recommended Crops</h3>
+                            <div class="crop-cards">
+                                <!-- Crop cards will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="crop-monitoring">
+                    <div class="tab-header">
+                        <h2>AI Crop Monitoring</h2>
+                        <p>Monitor crop health and detect issues early using advanced AI analysis</p>
+                    </div>
+                    <div class="tab-body">
+                        <div class="monitoring-options">
+                            <div class="monitoring-option">
+                                <div class="option-icon">
+                                    <i class="fas fa-satellite"></i>
+                                </div>
+                                <h3>Satellite Monitoring</h3>
+                                <p>Use satellite imagery to monitor large areas</p>
+                                <button class="btn btn-primary" id="satellite-btn">
+                                    <i class="fas fa-location-arrow"></i> Turn On Location
+                                </button>
+                            </div>
+                            <div class="monitoring-option">
+                                <div class="option-icon">
+                                    <i class="fas fa-drone"></i>
+                                </div>
+                                <h3>Drone Analysis</h3>
+                                <p>Deploy drones for detailed field analysis</p>
+                                <button class="btn btn-primary" id="drone-btn">Request Drone Service</button>
+                            </div>
+                            <div class="monitoring-option">
+                                <div class="option-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <h3>Image Upload</h3>
+                                <p>Upload images of your crops for instant analysis</p>
+                                <div class="upload-area" id="upload-area">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Drag & drop images or click to upload</p>
+                                    <input type="file" id="image-upload" accept="image/*" multiple hidden>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="results-section hidden" id="monitoring-results">
+                            <h3>Crop Health Analysis</h3>
+                            <div class="analysis-results">
+                                <!-- Analysis results will be added dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="climate-prediction">
+                    <div class="tab-header">
+                        <h2>AI Climate Prediction</h2>
+                        <p>Get accurate weather forecasts and climate risk assessments for your crops</p>
+                    </div>
+                    <div class="tab-body">
+                        <div class="weather-section">
+                            <h3>Weather Forecasting</h3>
+                            <button class="btn btn-primary" id="weather-location-btn">
+                                <i class="fas fa-location-arrow"></i> Turn On Location
+                            </button>
+                            <div class="weather-forecast hidden" id="weather-forecast">
+                                <div class="current-weather">
+                                    <div class="weather-icon">
+                                        <i class="fas fa-sun"></i>
+                                    </div>
+                                    <div class="weather-info">
+                                        <h4>Current Weather</h4>
+                                        <div class="weather-data">
+                                            <span class="temperature">28°C</span>
+                                            <span class="condition">Sunny</span>
+                                        </div>
+                                        <div class="weather-details">
+                                            <div class="detail">
+                                                <i class="fas fa-wind"></i>
+                                                <span>10 km/h</span>
+                                            </div>
+                                            <div class="detail">
+                                                <i class="fas fa-tint"></i>
+                                                <span>45%</span>
+                                            </div>
+                                            <div class="detail">
+                                                <i class="fas fa-cloud-rain"></i>
+                                                <span>0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="forecast-days">
+                                    <!-- Forecast days will be added dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="climate-risk-section">
+                            <h3>Climate Risk Assessment</h3>
+                            <p>Analyze potential climate risks for your crops and get actionable recommendations</p>
+                            <button class="btn btn-primary" id="risk-assessment-btn">Generate Risk Assessment</button>
+                            <div class="risk-results hidden" id="risk-results">
+                                <div class="risk-summary">
+                                    <h4>Risk Summary</h4>
+                                    <div class="risk-level">
+                                        <div class="risk-indicator medium"></div>
+                                        <span>Medium Risk</span>
+                                    </div>
+                                    <p>Your crops face moderate risk from upcoming weather conditions. See detailed analysis below.</p>
+                                </div>
+                                <div class="risk-details">
+                                    <!-- Risk details will be added dynamically -->
+                                </div>
+                                <button class="btn btn-primary" id="action-report-btn">Generate Action Report</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="market-prediction">
+                    <div class="tab-header">
+                        <h2>AI Market Prediction</h2>
+                        <p>Analyze market trends and get price forecasts to maximize your profits</p>
+                    </div>
+                    <div class="tab-body">
+                        <div class="market-analysis">
+                            <h3>Market Trend Analysis</h3>
+                            <div class="crop-selector">
+                                <label for="market-crop">Select Crop</label>
+                                <select id="market-crop">
+                                    <option value="rice">Rice</option>
+                                    <option value="wheat">Wheat</option>
+                                    <option value="corn">Corn</option>
+                                    <option value="soybean">Soybean</option>
+                                    <option value="potato">Potato</option>
+                                </select>
+                                <button class="btn btn-primary" id="analyze-market-btn">Analyze Market</button>
+                            </div>
+                            <div class="market-results hidden" id="market-results">
+                                <div class="price-chart">
+                                    <canvas id="price-chart-canvas"></canvas>
+                                </div>
+                                <div class="market-insights">
+                                    <h4>Market Insights</h4>
+                                    <ul class="insights-list">
+                                        <!-- Insights will be added dynamically -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="selling-strategy">
+                            <h3>Smart Selling Strategy</h3>
+                            <p>Get personalized recommendations on when and where to sell your crops</p>
+                            <button class="btn btn-primary" id="selling-strategy-btn">Generate Selling Strategy</button>
+                            <div class="strategy-results hidden" id="strategy-results">
+                                <div class="strategy-summary">
+                                    <h4>Recommended Strategy</h4>
+                                    <p class="strategy-description">Based on our analysis, we recommend selling your crops in the next 2-3 weeks to maximize profits.</p>
+                                </div>
+                                <div class="strategy-details">
+                                    <!-- Strategy details will be added dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="technology.html#crop-monitoring">AI Crop Monitoring</a></li>
+                            <li><a href="technology.html#climate-prediction">AI Climate Prediction</a></li>
+                            <li><a href="technology.html#market-prediction">AI Market Prediction</a></li>
+                            <li><a href="technology.html#crop-selection">AI Crop Selection</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Data Protection</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroEasy. All rights reserved</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot (Same as index.html) -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>AgroEasy Assistant</span>
+            </div>
+            <div class="chatbot-controls">
+                <button class="minimize-btn"><i class="fas fa-minus"></i></button>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Hello! I'm your AgroEasy assistant. What is your problem?</p>
+                    </div>
+                </div>
+                <!-- More messages will be added dynamically -->
+            </div>
+        </div>
+        <div class="chatbot-options">
+            <button class="option-btn" data-option="crop-monitoring">AI Crop Monitoring</button>
+            <button class="option-btn" data-option="climate-prediction">AI Climate Prediction</button>
+            <button class="option-btn" data-option="market-prediction">AI Market Prediction</button>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" placeholder="Type your message..." id="chat-input">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Auth Modal (Same as index.html) -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="auth-toggle">
+                        <button class="toggle-btn active" id="login-toggle">Login</button>
+                        <button class="toggle-btn" id="signup-toggle">Signup</button>
+                    </div>
+                </div>
+                <div class="auth-form-container">
+                    <form id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-group remember-forgot">
+                            <div>
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                    </form>
+                    <form id="signup-form" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js for market charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts.js"></script>
+    <script src="technology.js"></script>
+</body>
+</html>

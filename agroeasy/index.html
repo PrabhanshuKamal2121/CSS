@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroEasy - AI-Powered Smart Farming</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+                <path class="leaf" d="M30,50 Q50,10 70,50 Q50,90 30,50 Z" />
+                <path class="stem" d="M50,50 L50,80" />
+            </svg>
+            <p>AgroEasy</p>
+        </div>
+    </div>
+
+    <!-- Login/Signup Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="auth-toggle">
+                        <button class="toggle-btn active" id="login-toggle">Login</button>
+                        <button class="toggle-btn" id="signup-toggle">Signup</button>
+                    </div>
+                </div>
+                <div class="auth-form-container">
+                    <form id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-group remember-forgot">
+                            <div>
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                    </form>
+                    <form id="signup-form" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="user-profile" class="user-profile hidden">
+                    <img src="images/user-avatar.svg" alt="User Profile">
+                    <span class="username">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </button>
+            </div>
+            <div class="mobile-menu-btn">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Driving the Future of Agriculture</h1>
+                <p>Modernizing plantation operations with tech-driven solutions for a greener and more productive future</p>
+                <button class="btn btn-primary" id="explore-btn">Explore Solutions <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="hero-analytics">
+                <div class="analytics-card">
+                    <h3>Top 5 Field of Farms</h3>
+                    <div class="status-indicators">
+                        <span class="status ready">Ready</span>
+                        <span class="status planted">Planted</span>
+                        <span class="status empty">Empty</span>
+                    </div>
+                    <div class="field-chart">
+                        <div class="field-labels">
+                            <div class="field-label">Field A</div>
+                            <div class="field-label">Field B</div>
+                            <div class="field-label">Field C</div>
+                            <div class="field-label">Field D</div>
+                            <div class="field-label">Field E</div>
+                        </div>
+                        <div class="field-grid">
+                            <!-- Grid cells will be generated by JavaScript -->
+                        </div>
+                        <div class="block-labels">
+                            <div class="block-label">Block 1</div>
+                            <div class="block-label">Block 2</div>
+                            <div class="block-label">Block 3</div>
+                            <div class="block-label">Block 4</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="analytics-row">
+                    <div class="analytics-card">
+                        <h3>+25%</h3>
+                        <div class="chart-container">
+                            <div class="bar-chart">
+                                <div class="bar-group">
+                                    <div class="bar bar-1" style="height: 60%"></div>
+                                    <div class="bar bar-2" style="height: 80%"></div>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-1" style="height: 40%"></div>
+                                    <div class="bar bar-2" style="height: 70%"></div>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-1" style="height: 50%"></div>
+                                    <div class="bar bar-2" style="height: 90%"></div>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar bar-1" style="height: 30%"></div>
+                                    <div class="bar bar-2" style="height: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #2E7D32"></span>
+                                    <span>Yield</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background-color: #4CAF50"></span>
+                                    <span>Performance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="analytics-card">
+                        <h3>Field A</h3>
+                        <div class="gauge-chart">
+                            <div class="gauge">
+                                <div class="gauge-fill"></div>
+                                <div class="gauge-center">
+                                    <span class="gauge-value">1000 Kg</span>
+                                    <span class="gauge-label">Current Harvest</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="trusted-by">
+        <div class="container">
+            <p>Trusted by 100+ Companies</p>
+            <div class="partner-logos">
+                <img src="images/partner-1.svg" alt="Partner 1">
+                <img src="images/partner-2.svg" alt="Partner 2">
+                <img src="images/partner-3.svg" alt="Partner 3">
+                <img src="images/partner-4.svg" alt="Partner 4">
+                <img src="images/partner-5.svg" alt="Partner 5">
+                <img src="images/partner-6.svg" alt="Partner 6">
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">BENEFIT OF AGROEASY</span>
+                <h2>What AgroEasy Solutions Are You Seeking?</h2>
+            </div>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Smart Farming Technology</h3>
+                    <p>IoT-enabled devices monitor crops and soil while real-time analytics support better decision making</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Market Access and Insights</h3>
+                    <p>Connect farmers to buyers through our marketplace and gain insights into crop demand and pricing trends</p>
+                </div>
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education and Training</h3>
+                    <p>Resources and workshops to help farmers adopt modern farming methods and embrace sustainability and solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us Section -->
+    <section class="join-us">
+        <div class="container">
+            <div class="join-grid">
+                <div class="join-card" style="background-image: url('images/farm-1.jpg')">
+                    <div class="join-overlay">
+                        <div class="join-users">
+                            <div class="user-avatars">
+                                <img src="images/user-1.jpg" alt="User">
+                                <img src="images/user-2.jpg" alt="User">
+                                <img src="images/user-3.jpg" alt="User">
+                            </div>
+                            <p>100k+ people joined</p>
+                        </div>
+                        <h3>Join us in transforming the future of farming.</h3>
+                    </div>
+                </div>
+                <div class="join-card" style="background-image: url('images/farm-2.jpg')">
+                    <div class="join-overlay">
+                        <!-- Empty for design purposes -->
+                    </div>
+                </div>
+                <div class="join-card" style="background-image: url('images/farm-3.jpg')">
+                    <div class="join-overlay">
+                        <div class="join-users">
+                            <div class="user-avatars">
+                                <img src="images/user-4.jpg" alt="User">
+                                <img src="images/user-5.jpg" alt="User">
+                                <img src="images/user-6.jpg" alt="User">
+                            </div>
+                            <p>100k+ people joined</p>
+                        </div>
+                        <h3>Join us in transforming the future of farming.</h3>
+                    </div>
+                </div>
+                <div class="join-card" style="background-image: url('images/farm-4.jpg')">
+                    <div class="join-overlay">
+                        <!-- Empty for design purposes -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Unlock Your Farming Potential.<br>Begin Your Journey Now!</h2>
+            <button class="btn btn-cta" id="get-started-btn">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="technology.html#crop-monitoring">AI Crop Monitoring</a></li>
+                            <li><a href="technology.html#climate-prediction">AI Climate Prediction</a></li>
+                            <li><a href="technology.html#market-prediction">AI Market Prediction</a></li>
+                            <li><a href="technology.html#crop-selection">AI Crop Selection</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Data Protection</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroEasy. All rights reserved</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>AgroEasy Assistant</span>
+            </div>
+            <div class="chatbot-controls">
+                <button class="minimize-btn"><i class="fas fa-minus"></i></button>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Hello! I'm your AgroEasy assistant. What is your problem?</p>
+                    </div>
+                </div>
+                <!-- More messages will be added dynamically -->
+            </div>
+        </div>
+        <div class="chatbot-options">
+            <button class="option-btn" data-option="crop-monitoring">AI Crop Monitoring</button>
+            <button class="option-btn" data-option="climate-prediction">AI Climate Prediction</button>
+            <button class="option-btn" data-option="market-prediction">AI Market Prediction</button>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" placeholder="Type your message..." id="chat-input">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Appointments - MediFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>Medi<span>Flow</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html">Appointment</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                    <li><a href="emergency.html" class="emergency-btn">Emergency</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="appointments-hero">
+        <div class="container">
+            <h1>Your Appointments</h1>
+            <p>Manage your scheduled appointments and view your appointment history</p>
+        </div>
+    </section>
+
+    <section class="appointments-section">
+        <div class="container">
+            <div class="appointments-header">
+                <h2>Appointments</h2>
+                <button id="schedule-new" class="btn primary-btn">Schedule New Appointment</button>
+            </div>
+            <div class="appointments-tabs">
+                <button class="tab-btn active" data-tab="upcoming">Upcoming</button>
+                <button class="tab-btn" data-tab="past">Past</button>
+            </div>
+            <div class="appointments-content">
+                <div class="tab-content active" id="upcoming-appointments">
+                    <div class="appointment-card">
+                        <div class="appointment-status confirmed">Confirmed</div>
+                        <h3>City General Hospital</h3>
+                        <p class="appointment-doctor">Dr. Sarah Johnson - Cardiology</p>
+                        <div class="appointment-details">
+                            <p><i class="far fa-calendar"></i> 4/2/2025</p>
+                            <p><i class="far fa-clock"></i> 10:30 AM</p>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn secondary-btn view-details-btn">View Details</button>
+                            <button class="btn secondary-btn reschedule-btn">Reschedule</button>
+                            <button class="btn cancel-btn">Cancel</button>
+                        </div>
+                    </div>
+                    <div class="appointment-card">
+                        <div class="appointment-status confirmed">Confirmed</div>
+                        <h3>Riverside Medical Center</h3>
+                        <p class="appointment-doctor">Dr. Robert Williams - Pediatrics</p>
+                        <div class="appointment-details">
+                            <p><i class="far fa-calendar"></i> 4/10/2025</p>
+                            <p><i class="far fa-clock"></i> 2:15 PM</p>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn secondary-btn view-details-btn">View Details</button>
+                            <button class="btn secondary-btn reschedule-btn">Reschedule</button>
+                            <button class="btn cancel-btn">Cancel</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content" id="past-appointments">
+                    <div class="appointment-card">
+                        <div class="appointment-status completed">Completed</div>
+                        <h3>Sunshine Health Institute</h3>
+                        <p class="appointment-doctor">Dr. Emily Chen - Dermatology</p>
+                        <div class="appointment-details">
+                            <p><i class="far fa-calendar"></i> 3/15/2025</p>
+                            <p><i class="far fa-clock"></i> 9:00 AM</p>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn secondary-btn view-details-btn">View Details</button>
+                            <button class="btn primary-btn book-followup-btn">Book Follow-up</button>
+                        </div>
+                    </div>
+                    <div class="appointment-card">
+                        <div class="appointment-status cancelled">Cancelled</div>
+                        <h3>Northern Heights Medical</h3>
+                        <p class="appointment-doctor">Dr. Michael Brown - Family Medicine</p>
+                        <div class="appointment-details">
+                            <p><i class="far fa-calendar"></i> 2/28/2025</p>
+                            <p><i class="far fa-clock"></i> 3:30 PM</p>
+                        </div>
+                        <div class="appointment-actions">
+                            <button class="btn secondary-btn view-details-btn">View Details</button>
+                            <button class="btn primary-btn rebook-btn">Rebook</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="appointment-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Appointment Details</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="appointment-info">
+                    <div class="info-section">
+                        <h3>Hospital</h3>
+                        <p id="modal-hospital">City General Hospital</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Doctor</h3>
+                        <p id="modal-doctor">Dr. Sarah Johnson</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Department</h3>
+                        <p id="modal-department">Cardiology</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Date & Time</h3>
+                        <p id="modal-datetime">April 2, 2025 at 10:30 AM</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Reason for Visit</h3>
+                        <p id="modal-reason">Annual heart checkup and medication review</p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Additional Notes</h3>
+                        <p id="modal-notes">Please bring your current medication list and any recent test results.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary-btn" id="modal-back">Back</button>
+                <button class="btn primary-btn" id="modal-directions">Get Directions</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="reschedule-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reschedule Appointment</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="reschedule-form">
+                    <div class="form-group">
+                        <label for="reschedule-hospital">Hospital</label>
+                        <input type="text" id="reschedule-hospital" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="reschedule-doctor">Doctor</label>
+                        <input type="text" id="reschedule-doctor" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="reschedule-date">New Date</label>
+                        <input type="date" id="reschedule-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reschedule-time">New Time</label>
+                        <select id="reschedule-time" required>
+                            <option value="">Select Time</option>
+                            <!-- Time slots will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reschedule-reason">Reason for Rescheduling</label>
+                        <textarea id="reschedule-reason" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary-btn" id="cancel-reschedule">Cancel</button>
+                <button class="btn primary-btn" id="confirm-reschedule">Confirm Reschedule</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Medi<span>Flow</span></h2>
+                    <p>Healthcare made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> prabhanshukamal2121@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 9999720708</p>
+                    <p><i class="fab fa-instagram"></i> @prabhanshucreates</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MediFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/appointment.js"></script>
+</body>
+</html>

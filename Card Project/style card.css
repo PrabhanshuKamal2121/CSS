@@ -1,0 +1,93 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+body{
+    background-image: url(gotjb6qdgke61.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+    
+
+}
+main{
+    /* border: 3px solid white; */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* @keyframes duration | easing-function | delay | iteration-count |
+             direction | fill-mode | play-state | name */
+    
+    /* padding: 100px; */
+    
+}
+
+@keyframes float {
+    from{
+        top: 0px;
+    }
+    to{
+        top: 100px;
+    }
+}
+
+#card:hover{
+    transform: scale(1.1);
+    
+}
+#card{
+    /* border: 3px solid white; */
+    height: 600px;
+    width: 400px;
+    background-color: azure;
+     background-image: url(gotjb6qdgke61.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 0px 0px 100px rgba(255, 0, 0, 0.514);
+    transition: all;
+    transition-duration: .35s;
+    transition-timing-function: cubic-bezier(0.53, 0.19, 0.47, 0.99);
+    
+}
+.cardheader{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-around;
+    border-radius: 10px;
+    margin: 20px;
+    border: 4px white solid;
+    background: rgb(255,132,0);
+    background: linear-gradient(90deg, rgba(255,132,0,1) 0%, rgba(255,254,243,1) 70%);
+    animation: 3s ease-in-out 1s infinite alternate none running float;
+}
+.cardbody{
+    
+    
+}
+.card-img{
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+    justify-content: center;
+    
+    /* margin : 10px; */
+    
+}
+.krishna{
+    border-radius: 10px;
+    border: 3px solid white;
+}
+.carddescription{
+    background: rgb(255,132,0);
+    background: linear-gradient(180deg, rgba(255,132,0,1) 0%, rgba(255,254,243,1) 70%);
+    border-radius: 10px;
+    margin: 20px;
+    border: 3px solid white;
+}

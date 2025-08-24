@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+        *{
+            padding: 0px;
+            margin: 0px;
+        }
+        .container{
+            height: 1200px;
+            background-color: cornflowerblue;
+            border: 2px solid rgb(236, 183, 83) ;
+            padding: 10px;
+            display: flex;
+            flex-direction: row;
+            /* flex-wrap: wrap-reverse; */
+            /* order bhi ek chiz hoti hai like -1 and 1 etc. */
+            /* flex wrap meh bich meh gap htane ke liye allign content use karo */
+            /* justify-content: center; justify-content mai flex direction row meh horizontal main axis ke according place hote hai and flex direction column meh vertical meh main axis ke according hota hai */
+            /* justify-content: space-between; */
+            /* justify-content: space-around; */
+            /* justify-content: space-evenly; */
+            /* justify-content: stretch; tab kaam karega jab specific height and width mention nahi ho of boxes */
+            /* flex-direction: column; */
+            /* align-items: center;*/
+            justify-content: center;
+            /* align-content: start; */
+        }
+        #box1{
+            background-color: chartreuse;
+            border: 2px solid rgb(236, 183, 83) ;
+            height: 100px;
+            width: 100px;
+            align-self: self-end;
+            /* self ke liye flex-wrap: wrap; off karna hota hai */
+        }
+        #box2{
+            background-color: cornsilk;
+            border: 2px solid rgb(236, 183, 83) ;
+            height: 100px;
+            width: 100px;
+        }
+        #box3{
+            background-color: darkgreen;
+            border: 2px solid rgb(236, 183, 83) ;
+            height: 100px;
+            width: 100px;
+        }
+        #box4{
+            background-color: darkslategray;
+            border: 2px solid rgb(236, 183, 83) ;
+            height: 100px;
+            width: 100px;
+        }
+        .box{
+            margin: 10px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- <div class="box" id="box1"></div> -->
+        <div class="box" id="box2"></div>
+        <!-- <div class="box" id="box3"></div>
+        <div class="box" id="box4"></div> -->
+        <!-- <img src="flexbox.png" alt="" height="600px"> -->
+        <!-- yeh image flexbox ke sabhi topics ki hai -->
+    </div>
+</body>
+</html>

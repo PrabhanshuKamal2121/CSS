@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow - Healthcare Made Simple</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>Medi<span>Flow</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html">Appointment</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                    <li><a href="emergency.html" class="emergency-btn">Emergency</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Healthcare at Your Fingertips</h1>
+                <p>Book appointments, find hospitals, and get emergency assistance all in one place.</p>
+                <div class="hero-buttons">
+                    <a href="login.html" class="btn primary-btn">Get Started</a>
+                    <a href="about.html" class="btn secondary-btn">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="images/hero-image.jpg" alt="Healthcare professionals">
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="feature-cards">
+                <div class="feature-card">
+                    <i class="fas fa-ambulance"></i>
+                    <h3>Emergency Assistance</h3>
+                    <p>Get immediate help with real-time ambulance tracking and medical guidance.</p>
+                    <a href="emergency.html" class="btn">Learn More</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-hospital"></i>
+                    <h3>Find Hospitals</h3>
+                    <p>Discover the best hospitals near you with current wait times and ratings.</p>
+                    <a href="hospitals.html" class="btn">Find Hospitals</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Schedule Appointments</h3>
+                    <p>Book, reschedule, or cancel appointments with ease.</p>
+                    <a href="appointment.html" class="btn">Schedule Now</a>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Assistant</h3>
+                    <p>Get medical guidance and answers to your health questions from Clara, our AI assistant.</p>
+                    <a href="chat.html" class="btn">Chat with Clara</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Need Immediate Medical Attention?</h2>
+                <p>Our emergency service connects you with the nearest ambulance and provides guidance until help arrives.</p>
+                <a href="emergency.html" class="btn emergency-btn">Get Emergency Help</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="hospitals-preview">
+        <div class="container">
+            <h2>Choose from the best hospitals Near you</h2>
+            <p>Find top-rated hospitals, check wait times, and book appointments instantly.</p>
+            <div class="hospital-cards">
+                <div class="hospital-card">
+                    <img src="images/hospital1.jpg" alt="City General Hospital">
+                    <div class="hospital-info">
+                        <h3>City General Hospital</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">4.7</span>
+                        </div>
+                        <p>Current wait time: <span class="wait-time">25 min</span></p>
+                        <a href="hospitals.html" class="btn">View Details</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src="images/hospital2.jpg" alt="Riverside Medical Center">
+                    <div class="hospital-info">
+                        <h3>Riverside Medical Center</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★☆</span>
+                            <span class="rating-value">4.5</span>
+                        </div>
+                        <p>Current wait time: <span class="wait-time">15 min</span></p>
+                        <a href="hospitals.html" class="btn">View Details</a>
+                    </div>
+                </div>
+                <div class="hospital-card">
+                    <img src="images/hospital3.jpg" alt="Sunshine Health Institute">
+                    <div class="hospital-info">
+                        <h3>Sunshine Health Institute</h3>
+                        <div class="rating">
+                            <span class="stars">★★★★★</span>
+                            <span class="rating-value">4.8</span>
+                        </div>
+                        <p>Current wait time: <span class="wait-time">40 min</span></p>
+                        <a href="hospitals.html" class="btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+            <div class="view-all">
+                <a href="hospitals.html" class="btn secondary-btn">View All Hospitals</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ai-chat-preview">
+        <div class="container">
+            <div class="ai-chat-content">
+                <h2>Get in priority queue using AI chat</h2>
+                <p>Chat with Clara, our AI assistant, to get medical guidance and join the priority queue.</p>
+                <a href="chat.html" class="btn primary-btn">Chat With Clara</a>
+            </div>
+            <div class="ai-chat-image">
+                <img src="images/ai-chat.jpg" alt="AI Chat Assistant">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Medi<span>Flow</span></h2>
+                    <p>Healthcare made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> prabhanshukamal2121@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 9999720708</p>
+                    <p><i class="fab fa-instagram"></i> @prabhanshucreates</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MediFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

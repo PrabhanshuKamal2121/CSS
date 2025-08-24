@@ -1,0 +1,136 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hotel Delicieux - Menu</title>
+<style>
+body {
+margin: 0;
+font-family: 'Segoe UI', sans-serif;
+background-color: #f7f7f7;
+color: #333;
+}
+
+header {
+background-color: #8B0000;
+color: white;
+padding: 1.5rem;
+text-align: center;
+}
+
+h1 {
+margin: 0;
+font-size: 2.5rem;
+}
+
+.menu-section {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+padding: 2rem;
+}
+
+.menu-card {
+background-color: white;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+overflow: hidden;
+transition: transform 0.2s ease;
+}
+
+.menu-card:hover {
+transform: scale(1.02);
+}
+
+.menu-card img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+}
+
+.menu-content {
+padding: 1rem;
+}
+
+.menu-content h3 {
+margin: 0 0 0.5rem;
+}
+
+.menu-content p {
+margin: 0.5rem 0 0;
+font-size: 0.95rem;
+}
+
+footer {
+background-color: #333;
+color: #ccc;
+text-align: center;
+padding: 1rem;
+font-size: 0.9rem;
+margin-top: 2rem;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Hotel Delicieux</h1>
+<p>Finest Cuisine, Handpicked for You</p>
+</header>
+
+<section class="menu-section">
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?pizza" alt="Pizza">
+<div class="menu-content">
+<h3>Classic Margherita</h3>
+<p>Wood-fired pizza topped with fresh mozzarella, basil, and tomatoes.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?burger" alt="Burger">
+<div class="menu-content">
+<h3>Gourmet Beef Burger</h3>
+<p>Juicy grilled beef patty with cheese, lettuce, tomato, and house sauce.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?pasta" alt="Pasta">
+<div class="menu-content">
+<h3>Spaghetti Alfredo</h3>
+<p>Creamy white sauce pasta tossed with mushrooms and herbs.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?salad" alt="Salad">
+<div class="menu-content">
+<h3>Garden Fresh Salad</h3>
+<p>Organic greens with cherry tomatoes, cucumber, and vinaigrette dressing.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?dessert" alt="Dessert">
+<div class="menu-content">
+<h3>Chocolate Lava Cake</h3>
+<p>Rich chocolate cake with a molten center served with vanilla ice cream.</p>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://source.unsplash.com/600x400/?coffee" alt="Coffee">
+<div class="menu-content">
+<h3>Espresso Delight</h3>
+<p>Freshly brewed espresso with a hint of caramel and whipped cream.</p>
+</div>
+</div>
+</section>
+
+<footer>
+&copy; 2025 Hotel Delicieux. All Rights Reserved.
+</footer>
+</body>
+</html>

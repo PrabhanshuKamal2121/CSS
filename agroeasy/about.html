@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AgroEasy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="user-profile" class="user-profile hidden">
+                    <img src="images/user-avatar.svg" alt="User Profile">
+                    <span class="username">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+                        <a href="emergency.html"><i class="fas fa-ambulance"></i> Emergency</a>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </button>
+            </div>
+            <div class="mobile-menu-btn">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content">
+                <h1>About AgroEasy</h1>
+                <p>Transforming agriculture through innovation and technology</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="vm-cards">
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h2>Our Vision</h2>
+                    <p>To create a world where every farmer has access to cutting-edge technology, enabling sustainable agriculture and food security for all.</p>
+                </div>
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h2>Our Mission</h2>
+                    <p>To empower farmers with AI-driven solutions that optimize crop yields, reduce resource wastage, and increase profitability while promoting environmental sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">OUR JOURNEY</span>
+                <h2>The AgroEasy Story</h2>
+            </div>
+            <div class="story-content">
+                <div class="story-image">
+                    <img src="images/our-story.jpg" alt="AgroEasy Story">
+                </div>
+                <div class="story-text">
+                    <p>AgroEasy was founded in 2020 by a team of agricultural experts, data scientists, and technology enthusiasts who shared a common vision: to revolutionize farming through artificial intelligence and data-driven insights.</p>
+                    <p>What began as a small project to help local farmers optimize their crop yields has grown into a comprehensive platform that serves thousands of farmers across the country. Our journey has been driven by a deep understanding of the challenges faced by modern farmers and a commitment to developing practical, accessible solutions.</p>
+                    <p>Today, AgroEasy stands at the forefront of agricultural innovation, combining cutting-edge AI technology with practical farming knowledge to create a more sustainable and productive future for agriculture.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Values Section -->
+    <section class="our-values">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">WHAT WE BELIEVE</span>
+                <h2>Our Core Values</h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Sustainability</h3>
+                    <p>We are committed to promoting farming practices that protect the environment and conserve natural resources for future generations.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We continuously explore new technologies and approaches to solve complex agricultural challenges and improve our solutions.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Farmer-Centric</h3>
+                    <p>We design all our solutions with the farmer's needs at the center, ensuring they are practical, accessible, and truly beneficial.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>We believe in the power of partnerships and work closely with farmers, researchers, and industry experts to create better solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="our-team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">THE PEOPLE BEHIND AGROEASY</span>
+                <h2>Meet Our Team</h2>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/team-1.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <span class="member-role">Founder & CEO</span>
+                        <p>Agricultural scientist with 15+ years of experience in sustainable farming practices.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/team-2.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Michael Chen</h3>
+                        <span class="member-role">CTO</span>
+                        <p>AI specialist with a background in developing machine learning solutions for agriculture.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/team-3.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>Priya Patel</h3>
+                        <span class="member-role">Head of Research</span>
+                        <p>Agricultural economist focused on developing market prediction models for farmers.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="images/team-4.jpg" alt="Team Member">
+                    </div>
+                    <div class="member-info">
+                        <h3>David Okonkwo</h3>
+                        <span class="member-role">Head of Farmer Relations</span>
+                        <p>Former farmer with deep understanding of agricultural challenges and practical solutions.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="our-impact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">MAKING A DIFFERENCE</span>
+                <h2>Our Impact</h2>
+            </div>
+            <div class="impact-stats">
+                <div class="impact-stat">
+                    <div class="stat-number">10,000+</div>
+                    <div class="stat-label">Farmers Empowered</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number">25%</div>
+                    <div class="stat-label">Average Yield Increase</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number">30%</div>
+                    <div class="stat-label">Water Usage Reduction</div>
+                </div>
+                <div class="impact-stat">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Countries Reached</div>
+                </div>
+            </div>
+            <div class="impact-testimonials">
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"AgroEasy's crop monitoring system helped me identify a pest infestation early, saving my entire wheat crop. The AI recommendations were spot on!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/farmer-1.jpg" alt="Farmer">
+                        <div class="author-info">
+                            <h4>John Mwangi</h4>
+                            <span>Wheat Farmer, Kenya</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-content">
+                        <p>"The market prediction tool has transformed how I sell my produce. I've increased my profits by 35% by timing my sales according to AgroEasy's recommendations."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="images/farmer-2.jpg" alt="Farmer">
+                        <div class="author-info">
+                            <h4>Maria Rodriguez</h4>
+                            <span>Vegetable Farmer, Mexico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="our-partners">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">COLLABORATIONS</span>
+                <h2>Our Partners</h2>
+            </div>
+            <div class="partners-grid">
+                <div class="partner">
+                    <img src="images/partner-1.svg" alt="Partner">
+                </div>
+                <div class="partner">
+                    <img src="images/partner-2.svg" alt="Partner">
+                </div>
+                <div class="partner">
+                    <img src="images/partner-3.svg" alt="Partner">
+                </div>
+                <div class="partner">
+                    <img src="images/partner-4.svg" alt="Partner">
+                </div>
+                <div class="partner">
+                    <img src="images/partner-5.svg" alt="Partner">
+                </div>
+                <div class="partner">
+                    <img src="images/partner-6.svg" alt="Partner">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="technology.html#crop-monitoring">AI Crop Monitoring</a></li>
+                            <li><a href="technology.html#climate-prediction">AI Climate Prediction</a></li>
+                            <li><a href="technology.html#market-prediction">AI Market Prediction</a></li>
+                            <li><a href="technology.html#crop-selection">AI Crop Selection</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Data Protection</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroEasy. All rights reserved</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot (Same as index.html) -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>AgroEasy Assistant</span>
+            </div>
+            <div class="chatbot-controls">
+                <button class="minimize-btn"><i class="fas fa-minus"></i></button>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Hello! I'm your AgroEasy assistant. What is your problem?</p>
+                    </div>
+                </div>
+                <!-- More messages will be added dynamically -->
+            </div>
+        </div>
+        <div class="chatbot-options">
+            <button class="option-btn" data-option="crop-monitoring">AI Crop Monitoring</button>
+            <button class="option-btn" data-option="climate-prediction">AI Climate Prediction</button>
+            <button class="option-btn" data-option="market-prediction">AI Market Prediction</button>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" placeholder="Type your message..." id="chat-input">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Auth Modal (Same as index.html) -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="auth-toggle">
+                        <button class="toggle-btn active" id="login-toggle">Login</button>
+                        <button class="toggle-btn" id="signup-toggle">Signup</button>
+                    </div>
+                </div>
+                <div class="auth-form-container">
+                    <form id="login-form" class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div class="form-group remember-forgot">
+                            <div>
+                                <input type="checkbox" id="remember">
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="auth-btn">Login</button>
+                    </form>
+                    <form id="signup-form" class="auth-form hidden">
+                        <h2>Create Account</h2>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm-password">Confirm Password</label>
+                            <input type="password" id="signup-confirm-password" required>
+                        </div>
+                        <button type="submit" class="auth-btn">Sign Up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+    <script src="about.js"></script>
+</body>
+</html>

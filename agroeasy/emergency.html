@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency - AgroEasy</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="emergency.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header (Same as index.html) -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </a>
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="technology.html">Technology</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <button id="login-btn" class="btn btn-outline">Login</button>
+                <button id="user-profile" class="user-profile hidden">
+                    <img src="images/user-avatar.svg" alt="User Profile">
+                    <span class="username">User</span>
+                    <i class="fas fa-chevron-down"></i>
+                    <div class="dropdown-menu">
+                        <a href="profile.html"><i class="fas fa-user"></i> Profile</a>
+                        <a href="appointments.html"><i class="fas fa-calendar-check"></i> Appointments</a>
+                        <a href="emergency.html" class="active"><i class="fas fa-ambulance"></i> Emergency</a>
+                        <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </button>
+            </div>
+            <div class="mobile-menu-btn">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Emergency Hero Section -->
+    <section class="emergency-hero">
+        <div class="container">
+            <div class="emergency-hero-content">
+                <h1>Emergency Assistance</h1>
+                <p>Get immediate help for agricultural emergencies</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Services Section -->
+    <section class="emergency-services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">IMMEDIATE HELP</span>
+                <h2>Emergency Services</h2>
+                <p>Our emergency services provide immediate assistance for critical agricultural situations. Track the status of your emergency request in real-time.</p>
+            </div>
+            <div class="emergency-container">
+                <div class="emergency-form-container">
+                    <form id="emergency-form" class="emergency-form">
+                        <h3>Request Emergency Assistance</h3>
+                        <div class="form-group">
+                            <label for="emergency-type">Emergency Type</label>
+                            <select id="emergency-type" required>
+                                <option value="" disabled selected>Select emergency type</option>
+                                <option value="pest">Severe Pest Infestation</option>
+                                <option value="disease">Crop Disease Outbreak</option>
+                                <option value="equipment">Critical Equipment Failure</option>
+                                <option value="weather">Extreme Weather Damage</option>
+                                <option value="other">Other Emergency</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergency-description">Brief Description</label>
+                            <textarea id="emergency-description" rows="3" placeholder="Describe your emergency situation..." required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="emergency-phone">Phone Number</label>
+                            <input type="tel" id="emergency-phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-group location-group">
+                            <label>Your Location</label>
+                            <button type="button" id="get-location-btn" class="btn btn-outline">
+                                <i class="fas fa-location-arrow"></i> Get My Location
+                            </button>
+                            <div class="location-status" id="location-status">
+                                <span class="status-text">Location not detected</span>
+                                <span class="status-icon"><i class="fas fa-times-circle"></i></span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary emergency-btn">Request Emergency Assistance</button>
+                    </form>
+                </div>
+                <div class="emergency-map-container">
+                    <h3>Emergency Response Map</h3>
+                    <div id="emergency-map">
+                        <!-- Map will be loaded here -->
+                    </div>
+                    <div class="emergency-status hidden" id="emergency-status">
+                        <div class="status-header">
+                            <h4>Emergency Response Status</h4>
+                            <span class="status-badge pending">Pending</span>
+                        </div>
+                        <div class="status-details">
+                            <div class="status-item">
+                                <span class="status-label">Request ID:</span>
+                                <span class="status-value" id="request-id">EM-12345</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Responder:</span>
+                                <span class="status-value" id="responder-name">John Smith</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Estimated Arrival:</span>
+                                <span class="status-value" id="eta">25 minutes</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Distance:</span>
+                                <span class="status-value" id="distance">5.2 km</span>
+                            </div>
+                        </div>
+                        <div class="status-actions">
+                            <button class="btn btn-outline btn-sm" id="call-responder">
+                                <i class="fas fa-phone"></i> Call Responder
+                            </button>
+                            <button class="btn btn-outline btn-sm" id="cancel-request">
+                                <i class="fas fa-times"></i> Cancel Request
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Tips Section -->
+    <section class="emergency-tips">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">WHILE YOU WAIT</span>
+                <h2>Emergency Response Tips</h2>
+                <p>Follow these guidelines while waiting for emergency assistance to arrive.</p>
+            </div>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-bug"></i>
+                    </div>
+                    <h3>Pest Infestation</h3>
+                    <ul class="tip-list">
+                        <li>Isolate affected areas to prevent spread</li>
+                        <li>Document the infestation with photos for analysis</li>
+                        <li>Avoid applying pesticides without expert guidance</li>
+                        <li>Remove severely infested plant material if possible</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-virus"></i>
+                    </div>
+                    <h3>Crop Disease</h3>
+                    <ul class="tip-list">
+                        <li>Quarantine affected plants to limit spread</li>
+                        <li>Take clear photos of symptoms for identification</li>
+                        <li>Sanitize tools after contact with affected plants</li>
+                        <li>Avoid excessive irrigation which can worsen conditions</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Equipment Failure</h3>
+                    <ul class="tip-list">
+                        <li>Safely shut down all affected equipment</li>
+                        <li>Document error codes or unusual sounds</li>
+                        <li>Secure the area to prevent accidents</li>
+                        <li>Prepare equipment manuals for the technician</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-cloud-showers-heavy"></i>
+                    </div>
+                    <h3>Weather Damage</h3>
+                    <ul class="tip-list">
+                        <li>Ensure personal safety before assessing damage</li>
+                        <li>Document damage with photos for insurance</li>
+                        <li>Implement temporary drainage if flooding occurs</li>
+                        <li>Secure loose structures to prevent further damage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Contacts Section -->
+    <section class="emergency-contacts">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">IMPORTANT NUMBERS</span>
+                <h2>Emergency Contacts</h2>
+            </div>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>AgroEasy Emergency Hotline</h3>
+                    <p class="contact-number">+91 1800 123 4567</p>
+                    <p class="contact-desc">Available 24/7 for agricultural emergencies</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p class="contact-number">+91 1800 987 6543</p>
+                    <p class="contact-desc">For equipment and technology issues</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Plant Health Experts</h3>
+                    <p class="contact-number">+91 1800 456 7890</p>
+                    <p class="contact-desc">For pest and disease consultations</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3>Weather Emergency</h3>
+                    <p class="contact-number">+91 1800 789 0123</p>
+                    <p class="contact-desc">For weather-related agricultural emergencies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as index.html) -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="AgroEasy Logo">
+                    <span>AgroEasy</span>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Solutions</h4>
+                        <ul>
+                            <li><a href="technology.html#crop-monitoring">AI Crop Monitoring</a></li>
+                            <li><a href="technology.html#climate-prediction">AI Climate Prediction</a></li>
+                            <li><a href="technology.html#market-prediction">AI Market Prediction</a></li>
+                            <li><a href="technology.html#crop-selection">AI Crop Selection</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="#">Documentation</a></li>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Community</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Data Protection</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 AgroEasy. All rights reserved</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot (Same as index.html) -->
+    <div class="chatbot" id="chatbot">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-robot"></i>
+                <span>AgroEasy Assistant</span>
+            </div>
+            <div class="chatbot-controls">
+                <button class="minimize-btn"><i class="fas fa-minus"></i></button>
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+        <div class="chatbot-body">
+            <div class="chat-messages">
+                <div class="message bot">
+                    <div class="message-content">
+                        <p>Hello! I'm your AgroEasy assistant. What is your problem?</p>
+                    </div>
+                </div>
+                <!-- More messages will be added dynamically -->
+            </div>
+        </div>
+        <div class="chatbot-options">
+            <button class="option-btn" data-option="crop-monitoring">AI Crop Monitoring</button>
+            <button class="option-btn" data-option="climate-prediction">AI Climate Prediction</button>
+            <button class="option-btn" data-option="market-prediction">AI Market Prediction</button>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" placeholder="Type your message..." id="chat-input">
+            <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+    <button class="chatbot-toggle" id="chatbot-toggle">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    <script src="scripts.js"></script>
+    <script src="emergency.js"></script>
+</body>
+</html>

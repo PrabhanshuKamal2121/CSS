@@ -1,0 +1,97 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    width: 100vw;
+    background-color: rgb(245, 133, 133);
+}
+header{
+    width: 100vw;
+    background-color: rgb(245, 133, 133);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+main{
+    height: 100%;
+    width: 100%;
+}
+.container{
+    padding: 5%;
+    height: 100%;
+    width: 100%;
+    
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(2.1fr);
+    gap: 10px;
+}
+.boxes{
+    
+    border-radius: 10px;
+    display: grid;
+    background-color: rgb(236, 236, 236);
+    grid-template-rows: repeat(6,1fr);
+    gap: 10px;
+
+}
+.img1{
+    border-radius: 10px;
+    grid-row: 1/4;
+}
+.text{
+    
+    grid-row:4/6 ;
+    padding: 20px;
+}
+.details{
+    
+    grid-row: 6/7;
+    display:grid;
+    grid-template-columns: repeat(2,1fr);
+
+}
+.logoname{
+    padding-left: 21px;
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+}
+.logoname .logo{
+    grid-column: 1/2;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+}
+.name{
+    
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: center;
+    grid-column: 2/5;
+}
+.expertise{
+    padding-left: 10px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+
+
+}
+.hola{
+    display: flex;
+    /* padding: 30px; */
+    justify-content:center;
+    align-items: center;
+    height: 35%;
+    width: 50%;
+    border: 2px solid black;
+    border-radius: 5px;
+}
+.img2{
+    border-radius: 10px;
+}

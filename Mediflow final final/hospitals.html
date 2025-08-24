@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Hospitals - MediFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>Medi<span>Flow</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html">Appointment</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                    <li><a href="emergency.html" class="emergency-btn">Emergency</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hospitals-hero">
+        <div class="container">
+            <h1>Find Hospitals Near You</h1>
+            <p>Choose from the best hospitals in your area, check wait times, and book appointments</p>
+            <div class="search-container">
+                <input type="text" id="hospital-search" placeholder="Search by name, location, or specialty...">
+                <button id="search-btn" class="btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="hospitals-list">
+        <div class="container">
+            <div class="hospital-cards">
+                <div class="hospital-card">
+                    <div class="hospital-image">
+                        <img src="images/hospital1.jpg" alt="City General Hospital">
+                    </div>
+                    <div class="hospital-details">
+                        <div class="hospital-header">
+                            <h3>City General Hospital</h3>
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-value">4.7</span>
+                            </div>
+                        </div>
+                        <p class="hospital-address"><i class="fas fa-map-marker-alt"></i> 123 Main Street, Downtown</p>
+                        <p class="hospital-phone"><i class="fas fa-phone"></i> (555) 123-4567</p>
+                        <p class="hospital-wait">Current wait time: <span class="wait-time">25 min</span></p>
+                        <div class="hospital-specialties">
+                            <span class="specialty">Emergency</span>
+                            <span class="specialty">Cardiology</span>
+                            <span class="specialty">Neurology</span>
+                        </div>
+                        <div class="hospital-actions">
+                            <button class="btn secondary-btn view-details-btn" data-hospital="city-general">View Details</button>
+                            <button class="btn primary-btn book-appointment-btn" data-hospital="city-general">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hospital-card">
+                    <div class="hospital-image">
+                        <img src="images/hospital2.jpg" alt="Riverside Medical Center">
+                    </div>
+                    <div class="hospital-details">
+                        <div class="hospital-header">
+                            <h3>Riverside Medical Center</h3>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-value">4.5</span>
+                            </div>
+                        </div>
+                        <p class="hospital-address"><i class="fas fa-map-marker-alt"></i> 456 River Road, Westside</p>
+                        <p class="hospital-phone"><i class="fas fa-phone"></i> (555) 987-6543</p>
+                        <p class="hospital-wait">Current wait time: <span class="wait-time">15 min</span></p>
+                        <div class="hospital-specialties">
+                            <span class="specialty">Pediatrics</span>
+                            <span class="specialty">Orthopedics</span>
+                            <span class="specialty">Oncology</span>
+                        </div>
+                        <div class="hospital-actions">
+                            <button class="btn secondary-btn view-details-btn" data-hospital="riverside">View Details</button>
+                            <button class="btn primary-btn book-appointment-btn" data-hospital="riverside">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hospital-card">
+                    <div class="hospital-image">
+                        <img src="images/hospital3.jpg" alt="Sunshine Health Institute">
+                    </div>
+                    <div class="hospital-details">
+                        <div class="hospital-header">
+                            <h3>Sunshine Health Institute</h3>
+                            <div class="rating">
+                                <span class="stars">★★★★★</span>
+                                <span class="rating-value">4.8</span>
+                            </div>
+                        </div>
+                        <p class="hospital-address"><i class="fas fa-map-marker-alt"></i> 789 Sunny Avenue, Eastside</p>
+                        <p class="hospital-phone"><i class="fas fa-phone"></i> (555) 456-7890</p>
+                        <p class="hospital-wait">Current wait time: <span class="wait-time">40 min</span></p>
+                        <div class="hospital-specialties">
+                            <span class="specialty">Maternity</span>
+                            <span class="specialty">Surgery</span>
+                            <span class="specialty">Dermatology</span>
+                        </div>
+                        <div class="hospital-actions">
+                            <button class="btn secondary-btn view-details-btn" data-hospital="sunshine">View Details</button>
+                            <button class="btn primary-btn book-appointment-btn" data-hospital="sunshine">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hospital-card">
+                    <div class="hospital-image">
+                        <img src="images/hospital4.jpg" alt="Northern Heights Medical">
+                    </div>
+                    <div class="hospital-details">
+                        <div class="hospital-header">
+                            <h3>Northern Heights Medical</h3>
+                            <div class="rating">
+                                <span class="stars">★★★★☆</span>
+                                <span class="rating-value">4.3</span>
+                            </div>
+                        </div>
+                        <p class="hospital-address"><i class="fas fa-map-marker-alt"></i> 321 Heights Blvd, Northside</p>
+                        <p class="hospital-phone"><i class="fas fa-phone"></i> (555) 234-5678</p>
+                        <p class="hospital-wait">Current wait time: <span class="wait-time">10 min</span></p>
+                        <div class="hospital-specialties">
+                            <span class="specialty">Urgent Care</span>
+                            <span class="specialty">Family Medicine</span>
+                            <span class="specialty">Psychiatry</span>
+                        </div>
+                        <div class="hospital-actions">
+                            <button class="btn secondary-btn view-details-btn" data-hospital="northern">View Details</button>
+                            <button class="btn primary-btn book-appointment-btn" data-hospital="northern">Book Appointment</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="hospital-details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-hospital-name">Hospital Name</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="hospital-map" id="hospital-map"></div>
+                <div class="hospital-info-details">
+                    <div class="info-section">
+                        <h3>Contact Information</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> <span id="modal-address">Address</span></p>
+                        <p><i class="fas fa-phone"></i> <span id="modal-phone">Phone</span></p>
+                        <p><i class="fas fa-globe"></i> <a href="#" id="modal-website">Visit Website</a></p>
+                    </div>
+                    <div class="info-section">
+                        <h3>Departments</h3>
+                        <ul id="modal-departments">
+                            <!-- Departments will be added dynamically -->
+                        </ul>
+                    </div>
+                    <div class="info-section">
+                        <h3>Current Wait Times</h3>
+                        <div id="modal-wait-times">
+                            <!-- Wait times will be added dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary-btn" id="modal-directions">Get Directions</button>
+                <button class="btn primary-btn" id="modal-book">Book Appointment</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book an Appointment</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="booking-hospital">Hospital</label>
+                        <input type="text" id="booking-hospital" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-department">Department</label>
+                        <select id="booking-department" required>
+                            <option value="">Select Department</option>
+                            <!-- Departments will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-doctor">Doctor</label>
+                        <select id="booking-doctor" required>
+                            <option value="">Select Doctor</option>
+                            <!-- Doctors will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-date">Date</label>
+                        <input type="date" id="booking-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-time">Time</label>
+                        <select id="booking-time" required>
+                            <option value="">Select Time</option>
+                            <!-- Time slots will be added dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-reason">Reason for Visit</label>
+                        <textarea id="booking-reason" rows="3" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn secondary-btn" id="cancel-booking">Cancel</button>
+                <button class="btn primary-btn" id="confirm-booking">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Medi<span>Flow</span></h2>
+                    <p>Healthcare made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> prabhanshukamal2121@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 9999720708</p>
+                    <p><i class="fab fa-instagram"></i> @prabhanshucreates</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MediFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/hospitals.js"></script>
+</body>
+</html>

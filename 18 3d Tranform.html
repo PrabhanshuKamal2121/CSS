@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0%;
+            padding: 0%;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            
+        }
+        .container{
+            height: 100vh;
+            width: 100vw;
+            background-color: rgb(29, 29, 29);
+            padding: 5rem;
+            display: grid;
+            grid-template-columns: repeat(3,1fr) ;
+            gap: 1rem;
+        }
+        .item{
+            
+            height: 150px;
+            width: 150px;
+            /* background-color: rgb(56, 0, 94);
+            border: 2px solid black; */
+        }
+        #RotateX:hover{
+            transform: RotateX(45deg);
+        }
+        #RotateY:hover{
+            transform: RotateY(45deg);
+        }
+        #RotateZ:hover{
+            transform: RotateZ(45deg);
+        }
+        #TranslateX:hover{
+            transform: translateX(100px);
+        }
+        #TranslateY:hover{
+            transform: translateY(200px) RotateZ(-45deg);
+        }
+        #TranslateY{
+            transition: all;
+            transition-duration: .25s;
+        }
+        #TranslateZ:hover{
+            transform:perspective(300px) translateZ(-100px);
+        }
+        #ScaleX:hover{
+            transform: ScaleX(1.1);
+        }
+        #ScaleY:hover{
+            transform: ScaleY(1.1);
+        }
+        #ScaleZ:hover{
+            transform: perspective(300px) ScaleZ(10) RotateY(30deg);
+            padding-right: 10%;
+        }
+        #ScaleZ{
+            transition: all;
+            transition-duration: .25s;
+        }
+        #dakshit:hover{
+            transform: ScaleX(5);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item" id="RotateX">Rotate X</div>
+        <div class="item" id="RotateY">Rotate Y</div>
+        <div class="item" id="RotateZ">Rotate Z</div>
+        <div class="item" id="TranslateX">Translate X</div>
+        <div class="item" id="TranslateY"><img src="Png.png" alt="" height="120%" width="100%"></div>
+        <div class="item" id="TranslateZ">Translate Z</div>
+        <div class="item" id="ScaleX">Scale X</div>
+        <div class="item" id="dakshit"><img src="2b1c4fc6-1b9b-4805-8d9e-2b2388f7207e.webp" alt="" height="100%" width="100%"></div>
+        <div class="item" id="ScaleY">Scale Y</div>
+        <div class="item" id="ScaleZ">
+            <img src="76gumv.webp" alt="" height="100%" width="100%">
+        </div>
+        
+    </div>
+</body>
+</html>

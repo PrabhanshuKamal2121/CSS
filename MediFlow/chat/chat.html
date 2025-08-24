@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Clara</title>
+    <link rel="shortcut icon" href="Untitled-73.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+    <!-- Header -->
+    <div class="Clarachatbot">
+        <script>
+            (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="tu7moVg4H9PNO2Dgztf41";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+            </script>
+    </div>
+    
+    <header>
+        <div class="container" id="header1">
+            <div class="logo">
+                <a href="index-2.html">
+                    <h1>Medi<span>Flow</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index-2.html">Home</a></li>
+                    <li><a href="appointments.html">Appointment</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                    <li><a href="emergency.html" class="emergency-btn">Emergency</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="chat-container">
+        <iframe
+    src="https://www.chatbase.co/chatbot-iframe/tu7moVg4H9PNO2Dgztf41"
+    width="100%"
+    style="height: 100%; min-height: 700px"
+    frameborder="0"
+></iframe>
+        <!-- <div class="chat-header">
+            <div class="chat-avatar">
+                <span>C</span>
+            </div>
+            <div class="chat-info">
+                <h2>Clara</h2>
+                <p>AI Medical Assistant</p>
+            </div>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message received">
+                <div class="message-avatar">C</div>
+                <div class="message-content">
+                    <p>Hello! I'm Clara, your AI medical assistant. How can I help you today?</p>
+                    <span class="message-time">Just now</span>
+                </div>
+            </div>
+        </div>
+        
+        <form class="chat-input" id="chatForm">
+            <input type="text" id="messageInput" placeholder="Type your message..." required>
+            <button type="submit">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+        
+        <div class="chat-disclaimer">
+            <p>Clara is an AI assistant and may not always provide accurate medical advice. For emergencies, please use the Emergency button or call 911.</p>
+        </div> -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footertexting">
+                    <div class="footer-links">
+                        <a href="index-2.html">HOME</a>
+                        <a href="chat.html">AI ASSISTANT</a>
+                        <a href="contact.html">CONTACT US</a>
+                        <a href="about.html">ABOUT US</a>
+                    </div>
+                    <div class="copyright">
+                        <h2>MediFlow</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            this.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+        
+        // Chat functionality
+        const chatForm = document.getElementById('chatForm');
+        const messageInput = document.getElementById('messageInput');
+        const chatMessages = document.getElementById('chatMessages');
+        
+        chatForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const message = messageInput.value.trim();
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'sent');
+            
+            // Clear input
+            messageInput.value = '';
+            
+            // Simulate Clara's response
+            setTimeout(() => {
+                const response = getClaraResponse(message);
+                addMessage(response, 'received');
+            }, 1000);
+        });
+        
+        function addMessage(text, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            let html = '';
+            
+            if (type === 'received') {
+                html = `
+                    <div class="message-avatar">C</div>
+                    <div class="message-content">
+                        <p>${text}</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="message-content">
+                        <p>${text}</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                    <div class="message-avatar">U</div>
+                `;
+            }
+            
+            messageDiv.innerHTML = html;
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getClaraResponse(message) {
+            // Simple response logic
+            message = message.toLowerCase();
+            
+            if (message.includes('appointment') || message.includes('book')) {
+                return "I can help you book an appointment. What type of specialist would you like to see?";
+            } else if (message.includes('headache') || message.includes('head pain')) {
+                return "I'm sorry to hear you're experiencing headaches. How long have you been having them, and how would you rate the pain on a scale of 1-10?";
+            } else if (message.includes('fever') || message.includes('temperature')) {
+                return "Fevers can be a sign of infection. What's your current temperature, and do you have any other symptoms like cough, sore throat, or body aches?";
+            } else if (message.includes('emergency')) {
+                return "If you're experiencing a medical emergency, please call emergency services immediately or use our Emergency button at the top of the page.";
+            } else if (message.includes('thank')) {
+                return "You're welcome! Is there anything else I can help you with today?";
+            } else if (message.includes('hospital') || message.includes('clinic')) {
+                return "We have several hospitals in our network. You can view them all in the Hospitals section. Would you like me to help you find the closest one to you?";
+            } else if (message.includes('hello') || message.includes('hi')) {
+                return "Hello! How can I assist you with your healthcare needs today?";
+            } else {
+                return "I understand you're concerned about your health. Could you provide more details about your symptoms so I can better assist you?";
+            }
+        }
+    </script>
+    <script src="js/chatbase-integration.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with Clara - MediFlow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <h1>Medi<span>Flow</span></h1>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="appointment.html">Appointment</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                    <li><a href="emergency.html" class="emergency-btn">Emergency</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="chat-section">
+        <div class="container">
+            <div class="chat-container">
+                <div class="chat-sidebar">
+                    <div class="chat-header">
+                        <h2>Clara AI Assistant</h2>
+                        <p>Your personal healthcare guide</p>
+                    </div>
+                    <div class="chat-options">
+                        <h3>Quick Actions</h3>
+                        <ul>
+                            <li><button class="quick-action" data-message="I need medical advice">Get Medical Advice</button></li>
+                            <li><button class="quick-action" data-message="What should I do in case of chest pain?">Emergency Guidance</button></li>
+                            <li><button class="quick-action" data-message="Help me find a specialist">Find a Specialist</button></li>
+                            <li><button class="quick-action" data-message="I want to book an appointment">Book Appointment</button></li>
+                            <li><button class="quick-action" data-message="What are the symptoms of COVID-19?">COVID-19 Info</button></li>
+                        </ul>
+                    </div>
+                    <div class="chat-info">
+                        <h3>About Clara</h3>
+                        <p>Clara is an AI-powered medical assistant designed to provide general health information and guidance. While Clara can offer helpful advice, it's not a substitute for professional medical care.</p>
+                        <p>In case of emergency, please call emergency services immediately.</p>
+                    </div>
+                </div>
+                <div class="chat-main">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message bot">
+                            <div class="message-avatar">
+                                <img src="images/clara-avatar.jpg" alt="Clara">
+                            </div>
+                            <div class="message-content">
+                                <p>Hello! I'm Clara, your AI healthcare assistant. How can I help you today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="user-message" placeholder="Type your message...">
+                        <button id="send-message"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Medi<span>Flow</span></h2>
+                    <p>Healthcare made simple</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="appointment.html">Appointments</a></li>
+                        <li><a href="hospitals.html">Hospitals</a></li>
+                        <li><a href="emergency.html">Emergency</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-envelope"></i> prabhanshukamal2121@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 9999720708</p>
+                    <p><i class="fab fa-instagram"></i> @prabhanshucreates</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 MediFlow. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/chat.js"></script>
+</body>
+</html>
